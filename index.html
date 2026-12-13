@@ -56,12 +56,14 @@
   .burger.open span:nth-child(2){opacity:0}
   .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
-  .hero{min-height:100vh;display:flex;align-items:center;position:relative;z-index:2;padding-top:90px}
-  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;position:relative;z-index:3;width:100%}
+  .hero{min-height:100vh;display:grid;grid-template-rows:1fr auto;position:relative;z-index:2;padding-top:78px}
+  .hero-main{display:flex;align-items:center}
+  .hero-stats{padding-bottom:30px}
+  .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center;position:relative;z-index:3;width:100%}
   .hero-left{min-width:0}
   .hi{font-size:13px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-bottom:22px;opacity:0;animation:rise .8s .1s forwards}
   .hero h1{font-size:clamp(46px,8vw,104px);letter-spacing:-.03em;overflow:hidden}
-  .hero-photo{position:relative;opacity:0;animation:rise .9s .5s forwards}
+  .hero-photo{position:relative;opacity:0;animation:rise .9s .5s forwards;max-width:340px;margin-left:auto}
   .hero-photo img{width:100%;border-radius:24px;display:block;border:1px solid var(--border);box-shadow:0 34px 80px -24px rgba(0,0,0,.75);position:relative;z-index:2}
   .hp-glow{position:absolute;inset:-14% -10% -22% 6%;border-radius:50%;z-index:1;background:radial-gradient(circle,rgba(255,46,67,.28),transparent 66%);filter:blur(34px);animation:floaty 7s ease-in-out infinite}
   .hero h1 .ln{display:block;opacity:0;transform:translateY(100%);animation:riseIn 1s cubic-bezier(.2,.8,.2,1) forwards}
@@ -70,7 +72,7 @@
   .hero-role .tw{color:var(--text)}
   .cur{display:inline-block;width:2px;height:1em;background:var(--accent);vertical-align:-2px;margin-left:3px;animation:blink 1s steps(1) infinite}
   .hero-tag{font-size:clamp(18px,2.4vw,24px);max-width:560px;color:#d7d7de;font-weight:300;opacity:0;animation:rise .8s .55s forwards}
-  .hero-cta{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap;opacity:0;animation:rise .8s .7s forwards}
+  .hero-cta{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;opacity:0;animation:rise .8s .7s forwards}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:44px;font-weight:600;font-size:15px;transition:.28s;cursor:pointer;border:1px solid transparent}
   .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 30px -10px var(--glow)}
   .btn-primary:hover{transform:translateY(-3px);box-shadow:0 18px 44px -10px var(--glow)}
@@ -82,7 +84,7 @@
   .scroll-hint .line::after{content:"";position:absolute;inset:0;background:var(--accent);animation:slide 2s infinite}
 
 
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:46px 0}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--border);padding:28px 0 0}
   .stat .num{font-family:'Space Grotesk';font-weight:700;font-size:clamp(34px,5vw,54px);line-height:1}
   .stat .num .accent{font-size:.6em;vertical-align:top}
   .stat .lbl{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:10px}
@@ -283,6 +285,7 @@
 
 <!-- HERO -->
 <section class="hero" id="home">
+  <div class="hero-main">
   <div class="container hero-grid">
     <div class="hero-left">
       <p class="hi">Hi, I'm</p>
@@ -301,18 +304,17 @@
       <img src="assets/portrait.jpg" alt="Shruti Kumari" />
     </div>
   </div>
+  </div>
+  <div class="container hero-stats">
+    <div class="stats">
+      <div class="stat"><div class="num"><span class="count" data-to="3">0</span><span class="accent">+</span></div><div class="lbl">Projects Built</div></div>
+      <div class="stat"><div class="num"><span class="count" data-to="2">0</span><span class="accent">+</span></div><div class="lbl">Internships</div></div>
+      <div class="stat"><div class="num"><span class="count" data-to="8.39" data-dec="2">0</span></div><div class="lbl">CGPA / 10</div></div>
+      <div class="stat"><div class="num"><span class="count" data-to="2027">0</span></div><div class="lbl">Graduating</div></div>
+    </div>
+  </div>
   <div class="scroll-hint"><span class="line"></span> Scroll to explore</div>
 </section>
-
-<!-- STATS -->
-<div class="container">
-  <div class="stats reveal">
-    <div class="stat"><div class="num"><span class="count" data-to="3">0</span><span class="accent">+</span></div><div class="lbl">Projects Built</div></div>
-    <div class="stat"><div class="num"><span class="count" data-to="2">0</span><span class="accent">+</span></div><div class="lbl">Internships</div></div>
-    <div class="stat"><div class="num"><span class="count" data-to="8.39" data-dec="2">0</span></div><div class="lbl">CGPA / 10</div></div>
-    <div class="stat"><div class="num"><span class="count" data-to="2027">0</span></div><div class="lbl">Graduating</div></div>
-  </div>
-</div>
 
 <!-- PLANET -->
 <section class="section planet-sec" id="explore">
