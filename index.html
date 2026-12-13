@@ -4,18 +4,15 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Shruti Kumari | Software Engineer</title>
-<meta name="description" content="Shruti Kumari — B.Tech IT student and aspiring Software Engineer. Java, DSA, full-stack web development. Building real-world solutions from idea to production." />
+<meta name="description" content="Shruti Kumari — B.Tech IT student and aspiring Software Engineer. Java, DSA, full-stack web development." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
-    --bg:#08080a; --bg-2:#0e0e12;
-    --surface:rgba(255,255,255,.035); --surface-2:rgba(255,255,255,.06);
-    --border:rgba(255,255,255,.09);
-    --text:#f4f4f7; --muted:#9b9ba6; --muted-2:#6c6c78;
-    --accent:#ff2e43; --accent-2:#ff5563; --glow:rgba(255,46,67,.45);
-    --radius:18px; --maxw:1180px;
+    --bg:#08080a; --surface:rgba(255,255,255,.035); --surface-2:rgba(255,255,255,.06);
+    --border:rgba(255,255,255,.09); --text:#f4f4f7; --muted:#9b9ba6; --muted-2:#6c6c78;
+    --accent:#ff2e43; --accent-2:#ff5563; --glow:rgba(255,46,67,.45); --radius:18px; --maxw:1180px;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -32,7 +29,7 @@
   .shimmer{background:linear-gradient(90deg,var(--accent),#ff8a94,var(--accent));background-size:200% auto;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 4s linear infinite}
 
   #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--accent),#ff8a94);z-index:200;box-shadow:0 0 12px var(--glow)}
-  #cursor{position:fixed;width:26px;height:26px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:300;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s,opacity .3s;mix-blend-mode:screen}
+  #cursor{position:fixed;width:26px;height:26px;border:1.5px solid var(--accent);border-radius:50%;pointer-events:none;z-index:300;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;mix-blend-mode:screen}
   #cursor.big{width:60px;height:60px;background:rgba(255,46,67,.12)}
   #cursorDot{position:fixed;width:5px;height:5px;background:var(--accent);border-radius:50%;pointer-events:none;z-index:300;transform:translate(-50%,-50%)}
 
@@ -60,15 +57,15 @@
   .burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 
   .hero{min-height:100vh;display:flex;align-items:center;position:relative;z-index:2;padding-top:90px}
-  .hero-inner{max-width:900px;position:relative;z-index:3}
+  .hero-inner{max-width:760px;position:relative;z-index:3}
   .hi{font-size:13px;letter-spacing:.3em;color:var(--muted);text-transform:uppercase;margin-bottom:22px;opacity:0;animation:rise .8s .1s forwards}
-  .hero h1{font-size:clamp(52px,13vw,140px);letter-spacing:-.03em;overflow:hidden}
+  .hero h1{font-size:clamp(52px,12vw,128px);letter-spacing:-.03em;overflow:hidden}
   .hero h1 .ln{display:block;opacity:0;transform:translateY(100%);animation:riseIn 1s cubic-bezier(.2,.8,.2,1) forwards}
   .hero h1 .ln:nth-child(2){animation-delay:.12s}
   .hero-role{margin:26px 0 20px;font-family:'Space Grotesk';font-weight:500;font-size:clamp(16px,2.6vw,22px);letter-spacing:.06em;color:var(--muted);min-height:1.4em;opacity:0;animation:rise .8s .4s forwards}
   .hero-role .tw{color:var(--text)}
   .cur{display:inline-block;width:2px;height:1em;background:var(--accent);vertical-align:-2px;margin-left:3px;animation:blink 1s steps(1) infinite}
-  .hero-tag{font-size:clamp(18px,2.6vw,26px);max-width:620px;color:#d7d7de;font-weight:300;opacity:0;animation:rise .8s .55s forwards}
+  .hero-tag{font-size:clamp(18px,2.4vw,24px);max-width:560px;color:#d7d7de;font-weight:300;opacity:0;animation:rise .8s .55s forwards}
   .hero-cta{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap;opacity:0;animation:rise .8s .7s forwards}
   .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border-radius:44px;font-weight:600;font-size:15px;transition:.28s;cursor:pointer;border:1px solid transparent}
   .btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 30px -10px var(--glow)}
@@ -80,9 +77,13 @@
   .scroll-hint .line{width:40px;height:1px;background:var(--muted-2);position:relative;overflow:hidden}
   .scroll-hint .line::after{content:"";position:absolute;inset:0;background:var(--accent);animation:slide 2s infinite}
 
-  /* mascot */
-  .mascot{position:absolute;right:2%;bottom:7%;width:290px;z-index:2;pointer-events:none;animation:floaty 6s ease-in-out infinite;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5))}
-  .mascot .arm-wave{transform-origin:168px 150px;animation:wave 2.6s ease-in-out infinite}
+  /* hero figure (girl) */
+  .figure{position:absolute;right:3%;bottom:0;height:min(660px,84vh);z-index:2;pointer-events:none;
+    filter:drop-shadow(0 18px 50px rgba(0,0,0,.6));
+    -webkit-mask-image:linear-gradient(180deg,#000 86%,transparent);mask-image:linear-gradient(180deg,#000 86%,transparent);
+    animation:floaty 7s ease-in-out infinite}
+  .figure-glow{position:absolute;right:6%;bottom:6%;width:360px;height:360px;border-radius:50%;z-index:1;pointer-events:none;
+    background:radial-gradient(circle,rgba(255,46,67,.22),transparent 65%);filter:blur(30px)}
 
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:46px 0}
   .stat .num{font-family:'Space Grotesk';font-weight:700;font-size:clamp(34px,5vw,54px);line-height:1}
@@ -92,12 +93,11 @@
   /* planet */
   .planet-sec{position:relative;overflow:hidden}
   .planet-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
-  .planet-wrap{position:relative;display:grid;place-items:center;min-height:440px}
-  #earth{width:min(360px,80vw);height:auto;border-radius:50%;filter:drop-shadow(0 0 46px rgba(80,150,255,.45)) drop-shadow(0 0 90px rgba(255,46,67,.18));animation:planetBob 9s ease-in-out infinite}
-  .orbit{position:absolute;width:min(470px,94vw);aspect-ratio:1;border:1px dashed rgba(255,255,255,.1);border-radius:50%;animation:spin 26s linear infinite}
-  .orbit::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 16px var(--glow);transform:translateX(-50%)}
-  .orbit2{width:min(560px,99vw);animation-duration:40s;animation-direction:reverse;border-color:rgba(255,255,255,.05)}
-  .orbit2::before{width:7px;height:7px;background:#fff}
+  .planet-wrap{position:relative;display:grid;place-items:center;min-height:460px}
+  #earth{width:min(460px,96vw);height:auto;cursor:grab;touch-action:pan-y;animation:planetBob 9s ease-in-out infinite}
+  #earth:active{cursor:grabbing}
+  .swipe-hint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .swipe-hint .sw{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
   .pb-text h2{font-size:clamp(30px,5vw,52px)}
   .pb-text p{color:var(--muted);font-size:17px;margin:22px 0 30px;max-width:460px}
   .mini-stats{display:flex;gap:34px;flex-wrap:wrap}
@@ -119,12 +119,9 @@
   .project:hover{border-color:rgba(255,46,67,.35)}
   .project.rev{grid-template-columns:1fr 1.1fr}
   .project.rev .p-visual{order:2}
-  .p-visual{position:relative;min-height:320px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(255,46,67,.16),transparent 65%),linear-gradient(135deg,#131318,#0b0b0e);overflow:hidden}
-  .p-visual .big{font-family:'Space Grotesk';font-weight:700;font-size:clamp(44px,7vw,86px);opacity:.14;letter-spacing:-.03em;text-align:center;line-height:.9;transition:.5s}
-  .project:hover .p-visual .big{opacity:.22;transform:scale(1.04)}
-  .p-visual .shine{position:absolute;top:-60%;left:-60%;width:60%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);transform:rotate(18deg)}
-  .project:hover .p-visual .shine{animation:sweep 1s ease}
-  .p-badge{position:absolute;top:18px;left:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .p-visual{position:relative;min-height:340px;display:grid;place-items:center;background:radial-gradient(circle at 50% 40%,rgba(255,46,67,.12),transparent 65%),linear-gradient(135deg,#131318,#0b0b0e);overflow:hidden}
+  .p-visual canvas{width:100%;height:100%;display:block}
+  .p-badge{position:absolute;top:18px;left:18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:600;z-index:2}
   .p-body{padding:38px 36px;display:flex;flex-direction:column;justify-content:center}
   .p-body h3{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
   .p-body p{color:var(--muted);font-size:15.5px;margin-bottom:22px}
@@ -135,10 +132,9 @@
   .p-links a{font-size:14px;font-weight:600;padding:11px 20px;border-radius:40px;display:inline-flex;align-items:center;gap:8px;transition:.25s}
   .p-links .solid{background:var(--accent);color:#fff}
   .p-links .solid:hover{box-shadow:0 10px 26px -10px var(--glow);transform:translateY(-2px)}
-  .p-links .outline{border:1px solid var(--border)}
-  .p-links .outline:hover{border-color:var(--text);background:var(--surface)}
   .p-links svg{width:15px;height:15px}
   .metric{display:inline-flex;align-items:center;gap:8px;background:rgba(255,46,67,.1);border:1px solid rgba(255,46,67,.25);color:var(--accent-2);font-weight:600;font-size:13px;padding:7px 14px;border-radius:30px;margin-bottom:20px;width:fit-content}
+  .browser{width:78%;max-width:340px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));animation:floaty 6s ease-in-out infinite}
 
   .tech-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:46px}
   .tech{display:flex;align-items:center;gap:11px;padding:14px 22px;border-radius:14px;background:var(--surface);border:1px solid var(--border);font-weight:500;font-size:15px;transition:.28s;opacity:0;transform:translateY(16px) scale(.96)}
@@ -186,6 +182,7 @@
 
   .contact{text-align:center;position:relative;z-index:2}
   .avail{display:inline-flex;align-items:center;gap:9px;padding:9px 18px;border:1px solid var(--border);border-radius:40px;font-size:13px;color:var(--muted);margin-bottom:28px}
+  .dot{width:8px;height:8px;border-radius:50%;background:#2ecc71;box-shadow:0 0 10px #2ecc71;animation:pulseDot 2s infinite}
   .contact h2{font-size:clamp(40px,8vw,96px);letter-spacing:-.03em}
   .contact p{color:var(--muted);font-size:18px;max-width:520px;margin:22px auto 36px}
   .contact-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
@@ -212,17 +209,15 @@
   @keyframes marq{to{transform:translateX(-50%)}}
   @keyframes shimmer{to{background-position:200% center}}
   @keyframes blink{50%{opacity:0}}
-  @keyframes spin{to{transform:rotate(360deg)}}
-  @keyframes planetBob{0%,100%{transform:translateY(-8px)}50%{transform:translateY(8px)}}
-  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
-  @keyframes wave{0%,100%{transform:rotate(0deg)}50%{transform:rotate(18deg)}}
+  @keyframes planetBob{0%,100%{transform:translateY(-6px)}50%{transform:translateY(6px)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+  @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
   @keyframes pulseMark{0%,100%{box-shadow:0 6px 20px -6px var(--glow)}50%{box-shadow:0 6px 30px -2px var(--glow)}}
   @keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(46,204,113,.5)}70%{box-shadow:0 0 0 8px rgba(46,204,113,0)}}
   @keyframes pulseBtn{0%,100%{box-shadow:0 10px 30px -10px var(--glow)}50%{box-shadow:0 14px 48px -6px var(--glow)}}
-  @keyframes sweep{0%{left:-60%}100%{left:160%}}
 
   @media(hover:none){#cursor,#cursorDot{display:none}}
-  @media(max-width:1040px){.mascot{display:none}}
+  @media(max-width:1040px){.figure,.figure-glow{display:none}}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
   @media(max-width:900px){
@@ -231,11 +226,11 @@
     .nav-links a{font-size:19px}
     .burger{display:flex;z-index:110}
     .planet-grid{grid-template-columns:1fr;gap:20px}
-    .planet-wrap{min-height:340px;order:-1}
+    .planet-wrap{min-height:360px;order:-1}
     .cards-3{grid-template-columns:1fr}
     .project,.project.rev{grid-template-columns:1fr}
     .project.rev .p-visual{order:0}
-    .p-visual{min-height:220px}
+    .p-visual{min-height:240px}
     .two-col{grid-template-columns:1fr}
     .stats{grid-template-columns:1fr 1fr;gap:34px 20px}
     .foot-grid{grid-template-columns:1fr;gap:34px}
@@ -283,50 +278,8 @@
       <a href="#contact" class="btn btn-ghost">Let's talk</a>
     </div>
   </div>
-
-  <!-- Original space mascot (astronaut) -->
-  <svg class="mascot" viewBox="0 0 240 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <radialGradient id="visor" cx="40%" cy="35%" r="75%">
-        <stop offset="0%" stop-color="#3a4a66"/><stop offset="55%" stop-color="#141a28"/><stop offset="100%" stop-color="#05070d"/>
-      </radialGradient>
-      <linearGradient id="suit" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#ffffff"/><stop offset="100%" stop-color="#cfd5e2"/>
-      </linearGradient>
-    </defs>
-    <!-- backpack -->
-    <rect x="78" y="118" width="84" height="84" rx="26" fill="#b9c0cf"/>
-    <!-- left leg -->
-    <rect x="96" y="188" width="22" height="48" rx="11" fill="url(#suit)"/>
-    <rect x="122" y="188" width="22" height="48" rx="11" fill="url(#suit)"/>
-    <ellipse cx="107" cy="238" rx="15" ry="10" fill="#e23a4c"/>
-    <ellipse cx="133" cy="238" rx="15" ry="10" fill="#e23a4c"/>
-    <!-- body -->
-    <rect x="82" y="130" width="76" height="80" rx="30" fill="url(#suit)"/>
-    <rect x="82" y="162" width="76" height="9" fill="#ff2e43" opacity=".9"/>
-    <!-- chest panel -->
-    <rect x="102" y="142" width="36" height="24" rx="7" fill="#20232b"/>
-    <circle cx="111" cy="154" r="3.4" fill="#ff2e43"/><circle cx="122" cy="154" r="3.4" fill="#2ecc71"/><circle cx="131" cy="148" r="2.3" fill="#fff"/>
-    <!-- left arm -->
-    <rect x="66" y="138" width="22" height="56" rx="11" fill="url(#suit)"/>
-    <circle cx="77" cy="196" r="12" fill="#eef1f6"/>
-    <!-- right arm waving -->
-    <g class="arm-wave">
-      <rect x="152" y="120" width="22" height="52" rx="11" fill="url(#suit)" transform="rotate(16 163 146)"/>
-      <circle cx="178" cy="120" r="13" fill="#eef1f6"/>
-    </g>
-    <!-- helmet -->
-    <circle cx="120" cy="86" r="50" fill="url(#suit)"/>
-    <ellipse cx="120" cy="86" rx="37" ry="39" fill="url(#visor)"/>
-    <!-- visor reflections -->
-    <path d="M100 66 q14 -12 34 -4 q-10 10 -30 12 z" fill="#ff5563" opacity=".55"/>
-    <ellipse cx="106" cy="74" rx="8" ry="11" fill="#9fb4d8" opacity=".5"/>
-    <circle cx="133" cy="98" r="3" fill="#fff" opacity=".7"/>
-    <!-- antenna -->
-    <line x1="120" y1="36" x2="120" y2="22" stroke="#cfd5e2" stroke-width="3"/>
-    <circle cx="120" cy="19" r="5" fill="#ff2e43"><animate attributeName="opacity" values="1;.3;1" dur="1.4s" repeatCount="indefinite"/></circle>
-  </svg>
-
+  <div class="figure-glow"></div>
+  <img class="figure" src="assets/girl.png" alt="Shruti Kumari illustration" />
   <div class="scroll-hint"><span class="line"></span> Scroll to explore</div>
 </section>
 
@@ -340,14 +293,13 @@
   </div>
 </div>
 
-<!-- ALWAYS BUILDING / EARTH -->
-<section class="section planet-sec">
+<!-- PLANET -->
+<section class="section planet-sec" id="explore">
   <div class="container">
     <div class="planet-grid">
       <div class="planet-wrap reveal">
-        <div class="orbit orbit2"></div>
-        <div class="orbit"></div>
-        <canvas id="earth" width="300" height="300"></canvas>
+        <canvas id="earth" width="460" height="460"></canvas>
+        <div class="swipe-hint">Swipe the planet <span class="sw">→</span> to explore</div>
       </div>
       <div class="pb-text reveal right">
         <span class="eyebrow">The Mindset</span>
@@ -364,7 +316,7 @@
 </section>
 
 <!-- WHAT I DO -->
-<section class="section" style="padding-top:0">
+<section class="section" id="craft" style="padding-top:0">
   <div class="container">
     <span class="eyebrow reveal">What I do</span>
     <h2 class="section-title reveal">Roles I <span class="accent">play</span></h2>
@@ -384,7 +336,7 @@
     <div class="proj">
 
       <div class="project reveal js-tilt">
-        <div class="p-visual"><span class="shine"></span><span class="p-badge">Featured · Full-Stack</span><div class="big">FIX<br>DELIVERY</div></div>
+        <div class="p-visual"><span class="p-badge">Featured · Full-Stack</span><canvas id="fixNet" width="520" height="440"></canvas></div>
         <div class="p-body">
           <h3>Fix-Delivery</h3>
           <div class="metric">🎯 92% top-3 accuracy on 50 seeded bugs</div>
@@ -395,10 +347,28 @@
       </div>
 
       <div class="project rev reveal js-tilt">
-        <div class="p-visual"><span class="shine"></span><span class="p-badge">Design · Frontend</span><div class="big">PORT<br>FOLIO</div></div>
+        <div class="p-visual"><span class="p-badge">Design · Frontend</span>
+          <svg class="browser" viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="4" width="292" height="202" rx="14" fill="#0e0e13" stroke="rgba(255,255,255,.1)"/>
+            <rect x="4" y="4" width="292" height="34" rx="14" fill="#15151c"/>
+            <circle cx="24" cy="21" r="4.5" fill="#ff5f57"/><circle cx="40" cy="21" r="4.5" fill="#febc2e"/><circle cx="56" cy="21" r="4.5" fill="#28c840"/>
+            <rect x="90" y="13" width="150" height="16" rx="8" fill="#23232c"/>
+            <text x="100" y="25" fill="#7a7a86" font-family="monospace" font-size="9">shruti-kumari-it</text>
+            <rect x="24" y="54" width="120" height="14" rx="4" fill="#ff2e43"/>
+            <rect x="24" y="76" width="200" height="8" rx="4" fill="#2a2a34"/>
+            <rect x="24" y="90" width="170" height="8" rx="4" fill="#2a2a34"/>
+            <rect x="24" y="112" width="78" height="54" rx="8" fill="#17171f" stroke="rgba(255,46,67,.3)"/>
+            <rect x="111" y="112" width="78" height="54" rx="8" fill="#17171f" stroke="rgba(255,255,255,.08)"/>
+            <rect x="198" y="112" width="78" height="54" rx="8" fill="#17171f" stroke="rgba(255,255,255,.08)"/>
+            <circle cx="40" cy="128" r="7" fill="#ff2e43"/><rect x="33" y="142" width="44" height="6" rx="3" fill="#33333d"/>
+            <circle cx="127" cy="128" r="7" fill="#5a6cff"/><rect x="120" y="142" width="44" height="6" rx="3" fill="#33333d"/>
+            <circle cx="214" cy="128" r="7" fill="#2ecc71"/><rect x="207" y="142" width="44" height="6" rx="3" fill="#33333d"/>
+            <rect x="24" y="180" width="60" height="14" rx="7" fill="#ff2e43"/>
+          </svg>
+        </div>
         <div class="p-body">
           <h3>Portfolio Website</h3>
-          <p>This very site — a responsive, dark-mode personal portfolio built from scratch with HTML, CSS and JavaScript. Features an animated starfield, a rotating 3D planet, scroll-reveal motion, 3D-tilt cards and a bold, modern aesthetic.</p>
+          <p>This very site — a responsive, dark-mode personal portfolio built from scratch with HTML, CSS and JavaScript. Features an interactive 3D planet, a starfield, scroll-reveal motion, 3D-tilt cards and a bold, modern aesthetic.</p>
           <div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Canvas API</span><span class="chip">Animation</span></div>
           <div class="p-links"><a class="solid" href="https://github.com/Shruti-Kumari-IT/Portfolio" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12a11.5 11.5 0 0 0 7.86 10.92c.57.1.78-.25.78-.55v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.34-1.3-1.7-1.3-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.04 1.78 2.73 1.27 3.4.97.1-.75.4-1.27.73-1.56-2.56-.3-5.26-1.28-5.26-5.7 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.47.1-3.07 0 0 .98-.31 3.2 1.18a11 11 0 0 1 5.82 0c2.2-1.5 3.18-1.18 3.18-1.18.63 1.6.23 2.77.11 3.07.75.81 1.2 1.84 1.2 3.1 0 4.43-2.7 5.4-5.28 5.68.42.36.78 1.07.78 2.16v3.2c0 .3.2.66.8.55A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>View Code</a></div>
         </div>
@@ -444,7 +414,7 @@
   </div>
 </section>
 
-<!-- EDUCATION + CERTS -->
+<!-- EDUCATION -->
 <section class="section" style="padding-top:0">
   <div class="container">
     <span class="eyebrow reveal">Credentials</span>
@@ -479,7 +449,7 @@
 <!-- CONTACT -->
 <section class="section contact" id="contact">
   <div class="container">
-    <div class="avail reveal"><span class="dot" style="animation:pulseDot 2s infinite"></span> Available for internships & full-time roles</div>
+    <div class="avail reveal"><span class="dot"></span> Available for internships & full-time roles</div>
     <h2 class="reveal">Let's work <span class="accent">together.</span></h2>
     <p class="reveal">Have an opportunity, a project, or just want to say hi? My inbox is always open.</p>
     <div class="contact-cta reveal">
@@ -515,123 +485,123 @@
 </footer>
 
 <script>
-  const header=document.getElementById('header');
-  const progress=document.getElementById('progress');
-  addEventListener('scroll',()=>{
-    header.classList.toggle('scrolled',scrollY>30);
-    const h=document.documentElement.scrollHeight-innerHeight;
-    progress.style.width=(scrollY/h*100)+'%';
-  });
-
+  const header=document.getElementById('header'),progress=document.getElementById('progress');
+  addEventListener('scroll',()=>{header.classList.toggle('scrolled',scrollY>30);const h=document.documentElement.scrollHeight-innerHeight;progress.style.width=(scrollY/h*100)+'%';});
   const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
   burger.addEventListener('click',()=>{burger.classList.toggle('open');navLinks.classList.toggle('open')});
   navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{burger.classList.remove('open');navLinks.classList.remove('open')}));
 
   const roles=['Software Engineer','Problem Solver','Web Developer','Java · DSA Enthusiast','B.Tech IT Student'];
   const tw=document.getElementById('tw');let ri=0,ci=0,del=false;
-  (function type(){
-    const w=roles[ri];
-    tw.textContent=del?w.slice(0,ci--):w.slice(0,ci++);
-    if(!del&&ci>w.length){del=true;setTimeout(type,1400);return;}
-    if(del&&ci<0){del=false;ri=(ri+1)%roles.length;ci=0;setTimeout(type,250);return;}
-    setTimeout(type,del?45:85);
-  })();
+  (function type(){const w=roles[ri];tw.textContent=del?w.slice(0,ci--):w.slice(0,ci++);if(!del&&ci>w.length){del=true;setTimeout(type,1400);return}if(del&&ci<0){del=false;ri=(ri+1)%roles.length;ci=0;setTimeout(type,250);return}setTimeout(type,del?45:85)})();
 
   const io=new IntersectionObserver((es)=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
-
   const tl=document.querySelector('.timeline');
   if(tl)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){tl.classList.add('in');o.disconnect()}}),{threshold:.2}).observe(tl);
-
   const tg=document.getElementById('techGrid');
   if(tg)new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){[...tg.children].forEach((c,i)=>setTimeout(()=>c.classList.add('in'),i*55));o.disconnect()}}),{threshold:.2}).observe(tg);
 
-  function runCount(el){
-    const to=parseFloat(el.dataset.to),dec=parseInt(el.dataset.dec||0),suf=el.dataset.suffix||'';
-    const t0=performance.now(),dur=1400;
-    (function step(t){let p=Math.min((t-t0)/dur,1);p=1-Math.pow(1-p,3);el.textContent=(to*p).toFixed(dec)+(p===1?suf:'');if(p<1)requestAnimationFrame(step);})(t0);
-  }
-  document.querySelectorAll('.count').forEach(el=>{
-    new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){runCount(el);o.disconnect()}}),{threshold:.6}).observe(el);
-  });
+  function runCount(el){const to=parseFloat(el.dataset.to),dec=parseInt(el.dataset.dec||0),suf=el.dataset.suffix||'';const t0=performance.now(),dur=1400;(function s(t){let p=Math.min((t-t0)/dur,1);p=1-Math.pow(1-p,3);el.textContent=(to*p).toFixed(dec)+(p===1?suf:'');if(p<1)requestAnimationFrame(s)})(t0)}
+  document.querySelectorAll('.count').forEach(el=>{new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){runCount(el);o.disconnect()}}),{threshold:.6}).observe(el)});
 
   const cur=document.getElementById('cursor'),dot=document.getElementById('cursorDot');
   let cx=innerWidth/2,cy=innerHeight/2,tx=cx,ty=cy;
-  addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;dot.style.left=tx+'px';dot.style.top=ty+'px';});
+  addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY;dot.style.left=tx+'px';dot.style.top=ty+'px'});
   (function follow(){cx+=(tx-cx)*.18;cy+=(ty-cy)*.18;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(follow)})();
-  document.querySelectorAll('a,button,.js-tilt,.chip,.tech').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'));});
+  document.querySelectorAll('a,button,.js-tilt,.chip,.tech,#earth').forEach(el=>{el.addEventListener('mouseenter',()=>cur.classList.add('big'));el.addEventListener('mouseleave',()=>cur.classList.remove('big'))});
 
   document.querySelectorAll('.js-tilt').forEach(card=>{
-    card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;card.style.transform=`perspective(900px) rotateY(${(px-.5)*7}deg) rotateX(${(.5-py)*7}deg) translateY(-6px)`;card.style.setProperty('--mx',px*100+'%');card.style.setProperty('--my',py*100+'%');});
+    card.addEventListener('mousemove',e=>{const r=card.getBoundingClientRect();const px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;card.style.transform=`perspective(900px) rotateY(${(px-.5)*7}deg) rotateX(${(.5-py)*7}deg) translateY(-6px)`;card.style.setProperty('--mx',px*100+'%');card.style.setProperty('--my',py*100+'%')});
     card.addEventListener('mouseleave',()=>card.style.transform='');
   });
 
-  const pars=document.querySelectorAll('[data-par]');
-  let mxN=0,myN=0;
+  const pars=document.querySelectorAll('[data-par]');let mxN=0,myN=0;
   addEventListener('mousemove',e=>{mxN=(e.clientX/innerWidth-.5);myN=(e.clientY/innerHeight-.5)});
   (function par(){pars.forEach(el=>{const s=parseFloat(el.dataset.par)*140;el.style.transform=`translate(${mxN*s}px,${myN*s+scrollY*parseFloat(el.dataset.par)*0.3}px)`});requestAnimationFrame(par)})();
 
-  // starfield
-  const cv=document.getElementById('stars'),ctx=cv.getContext('2d');
-  let w,h,stars;
+  const cv=document.getElementById('stars'),sx=cv.getContext('2d');let w,h,stars;
   function initS(){w=cv.width=innerWidth;h=cv.height=innerHeight;const n=Math.min(170,Math.floor(w*h/10000));stars=Array.from({length:n},()=>({x:Math.random()*w,y:Math.random()*h,z:Math.random()*.8+.2,r:Math.random()*1.3+.2}))}
-  function drawS(){ctx.clearRect(0,0,w,h);for(const s of stars){s.y+=s.z*.22;if(s.y>h){s.y=0;s.x=Math.random()*w}const ox=mxN*s.z*26,oy=myN*s.z*26;ctx.globalAlpha=s.z*.85;ctx.fillStyle=s.r>1.1?'rgba(255,90,100,.9)':'#fff';ctx.beginPath();ctx.arc(s.x+ox,s.y+oy,s.r,0,6.28);ctx.fill();}ctx.globalAlpha=1;requestAnimationFrame(drawS)}
+  function drawS(){sx.clearRect(0,0,w,h);for(const s of stars){s.y+=s.z*.22;if(s.y>h){s.y=0;s.x=Math.random()*w}sx.globalAlpha=s.z*.85;sx.fillStyle=s.r>1.1?'rgba(255,90,100,.9)':'#fff';sx.beginPath();sx.arc(s.x+mxN*s.z*26,s.y+myN*s.z*26,s.r,0,6.28);sx.fill()}sx.globalAlpha=1;requestAnimationFrame(drawS)}
   initS();drawS();addEventListener('resize',initS);
 
   const sections=[...document.querySelectorAll('section[id]')],navA=[...navLinks.querySelectorAll('a')];
   addEventListener('scroll',()=>{let c='';sections.forEach(s=>{if(scrollY>=s.offsetTop-120)c=s.id});navA.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+c))});
 
-  /* ===== Realistic rotating Earth (canvas) ===== */
-  (function(){
-    const TW=360,TH=180;
-    // procedural, horizontally-seamless Earth texture
-    function hash(ix,iy){let n=(ix*374761393+iy*668265263)&0x7fffffff;n=(n^(n>>13))*1274126177;return((n&0x7fffffff)/0x7fffffff)}
-    function sn(x,y){const x0=Math.floor(x),y0=Math.floor(y),fx=x-x0,fy=y-y0,sx=fx*fx*(3-2*fx),sy=fy*fy*(3-2*fy);const a=hash(x0,y0),b=hash(x0+1,y0),c=hash(x0,y0+1),d=hash(x0+1,y0+1);return a+(b-a)*sx+(c-a)*sy+(a-b-c+d)*sx*sy}
-    function fbm(x,y){let v=0,a=.5,f=1;for(let o=0;o<5;o++){v+=a*sn(x*f,y*f);f*=2;a*=.5}return v}
-    const tex=new Uint8ClampedArray(TW*TH*4);
-    for(let j=0;j<TH;j++){
-      const polar=Math.abs(j/TH-0.5)*2;
-      for(let i=0;i<TW;i++){
-        const lon=(i/TW)*Math.PI*2, cx=Math.cos(lon), sy=Math.sin(lon);
-        let n=fbm(cx*1.8+3.1,sy*1.8+7.3)*0.62+fbm(cx*4.0+9.0,sy*4.0+2.0)*0.38;
-        n-=Math.pow(polar,2)*0.12;
-        let r,g,b;
-        if(polar>0.86){r=238;g=242;b=248}
-        else if(n>0.54){const hh=(n-0.54)*3.2;r=52+hh*55;g=104+hh*58;b=58+hh*28;if(n>0.72){r=120;g=102;b=74}}
-        else{const dp=(0.54-n)*3;r=18;g=46+dp*22;b=92+dp*58}
-        const o=(j*TW+i)*4;tex[o]=r;tex[o+1]=g;tex[o+2]=b;tex[o+3]=255;
+  /* ===== wireframe planet + floating cubes ===== */
+  function normalize(p){const l=Math.hypot(p[0],p[1],p[2]);return[p[0]/l,p[1]/l,p[2]/l]}
+  function buildIco(sub){
+    const t=(1+Math.sqrt(5))/2;
+    let verts=[[-1,t,0],[1,t,0],[-1,-t,0],[1,-t,0],[0,-1,t],[0,1,t],[0,-1,-t],[0,1,-t],[t,0,-1],[t,0,1],[-t,0,-1],[-t,0,1]].map(normalize);
+    let faces=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];
+    const mid={};
+    function mp(a,b){const k=a<b?a+'_'+b:b+'_'+a;if(mid[k]!=null)return mid[k];const m=normalize([(verts[a][0]+verts[b][0])/2,(verts[a][1]+verts[b][1])/2,(verts[a][2]+verts[b][2])/2]);verts.push(m);return mid[k]=verts.length-1}
+    for(let s=0;s<sub;s++){const nf=[];for(const f of faces){const a=mp(f[0],f[1]),b=mp(f[1],f[2]),c=mp(f[2],f[0]);nf.push([f[0],a,c],[f[1],b,a],[f[2],c,b],[a,b,c])}faces=nf}
+    const es=new Set(),edges=[];
+    for(const f of faces)for(let i=0;i<3;i++){const a=f[i],b=f[(i+1)%3],k=a<b?a+'_'+b:b+'_'+a;if(!es.has(k)){es.add(k);edges.push([a,b])}}
+    return{verts,edges}
+  }
+  function makeNet(canvas,cfg){
+    if(!canvas)return;
+    const ctx=canvas.getContext('2d');
+    const geo=buildIco(1);
+    const anchors=[[1.4,.3,.5],[-1.3,.6,-.4],[.3,1.25,-.7],[-.5,-1.15,.6],[1.0,-.7,-1.0],[-1.1,-.3,.9]].map(normalize);
+    const cubeCol=cfg.cubes;
+    let ang=0,userRot=0,userVel=0;
+    function frame(){
+      const W=canvas.width,H=canvas.height,cx=W/2,cy=H/2,R=Math.min(W,H)*0.30;
+      ctx.clearRect(0,0,W,H);
+      ang+=0.004; userRot+=userVel; userVel*=0.94;
+      const a=ang+userRot, cY=Math.cos(a),sY=Math.sin(a),tiltX=-0.5,cX=Math.cos(tiltX),sX=Math.sin(tiltX);
+      function proj(p,rad){const r=rad||1;let x=p[0]*cY+p[2]*sY,z=-p[0]*sY+p[2]*cY,y=p[1];let y2=y*cX-z*sX,z2=y*sX+z*cX;return{x:cx+x*R*r,y:cy-y2*R*r,z:z2}}
+      // core glow sphere (smaller than cage)
+      const cr=R*0.72, g=ctx.createRadialGradient(cx-cr*0.35,cy-cr*0.4,cr*0.1,cx,cy,cr*1.05);
+      g.addColorStop(0,cfg.hi);g.addColorStop(.55,cfg.core);g.addColorStop(1,cfg.lo);
+      ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,cr,0,6.28);ctx.fill();
+      ctx.save();ctx.globalAlpha=.6;ctx.shadowBlur=36;ctx.shadowColor=cfg.glow;ctx.strokeStyle=cfg.glow;ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,cr,0,6.28);ctx.stroke();ctx.restore();
+      // connector lines + cubes (behind)
+      const cubes=anchors.map((an,i)=>({p:proj(an,1.55),s:13+i%3*4,i}));
+      cubes.sort((p,q)=>p.p.z-q.p.z);
+      // glow surface dots
+      ctx.fillStyle=cfg.dot;
+      geo.verts.forEach(v=>{const p=proj(v,0.72);if(p.z>0.4){ctx.globalAlpha=p.z;ctx.beginPath();ctx.arc(p.x,p.y,1.6,0,6.28);ctx.fill()}});
+      ctx.globalAlpha=1;
+      // wireframe cage
+      const P=geo.verts.map(v=>proj(v,1));
+      for(const [i,j] of geo.edges){const pa=P[i],pb=P[j],d=(pa.z+pb.z)/2;ctx.globalAlpha=0.12+(d+1)/2*0.5;ctx.strokeStyle=cfg.wire;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pa.x,pa.y);ctx.lineTo(pb.x,pb.y);ctx.stroke()}
+      ctx.globalAlpha=1;
+      // cubes on top with connector lines
+      for(const c of cubes){
+        ctx.save();ctx.globalAlpha=.5;ctx.strokeStyle=cfg.line;ctx.lineWidth=1.4;ctx.shadowBlur=8;ctx.shadowColor=cfg.line;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(c.p.x,c.p.y);ctx.stroke();ctx.restore();
+        drawCube(ctx,c.p.x,c.p.y,c.s,cubeCol);
       }
-    }
-    const cvs=document.getElementById('earth');if(!cvs)return;
-    const small=innerWidth<760;const DIA=small?170:230;const R=DIA/2;
-    cvs.width=DIA;cvs.height=DIA;const ex=cvs.getContext('2d');
-    const out=ex.createImageData(DIA,DIA),od=out.data;
-    let ang=0;const L=(function(){const v=[-0.55,-0.32,0.77];const n=Math.hypot(...v);return[v[0]/n,v[1]/n,v[2]/n]})();
-    let last=0;
-    function frame(t){
-      if(t-last>33){last=t;ang+=0.01;const cs=Math.cos(ang),sn2=Math.sin(ang);
-      for(let y=0;y<DIA;y++){const ny=(y-R)/R;
-        for(let x=0;x<DIA;x++){const nx=(x-R)/R,d2=nx*nx+ny*ny,o=(y*DIA+x)*4;
-          if(d2>1){od[o+3]=0;continue;}
-          const nz=Math.sqrt(1-d2);
-          const rx=nx*cs+nz*sn2, rz=-nx*sn2+nz*cs, ry=ny;
-          const lat=Math.asin(Math.max(-1,Math.min(1,ry))), lon=Math.atan2(rz,rx);
-          let tu=((lon/(2*Math.PI))+0.5)*TW|0; let tv=((-lat/Math.PI)+0.5)*TH|0;
-          if(tu<0)tu=0;if(tu>=TW)tu=TW-1;if(tv<0)tv=0;if(tv>=TH)tv=TH-1;
-          const ti=(tv*TW+tu)*4;
-          let diff=nx*L[0]+ny*L[1]+nz*L[2];if(diff<0)diff=0;
-          const lgt=0.16+diff*0.98;
-          const rim=Math.pow(d2,3);
-          od[o]=Math.min(255,tex[ti]*lgt+rim*36);
-          od[o+1]=Math.min(255,tex[ti+1]*lgt+rim*86);
-          od[o+2]=Math.min(255,tex[ti+2]*lgt+rim*180);
-          od[o+3]=255;
-        }}
-      ex.putImageData(out,0,0);}
       requestAnimationFrame(frame);
     }
-    requestAnimationFrame(frame);
-  })();
+    function drawCube(ctx,x,y,s,col){
+      ctx.save();ctx.shadowBlur=12;ctx.shadowColor=col.glow;
+      ctx.fillStyle=col.top;ctx.beginPath();ctx.moveTo(x,y-s);ctx.lineTo(x+s,y-s*.5);ctx.lineTo(x,y);ctx.lineTo(x-s,y-s*.5);ctx.closePath();ctx.fill();
+      ctx.shadowBlur=0;
+      ctx.fillStyle=col.left;ctx.beginPath();ctx.moveTo(x-s,y-s*.5);ctx.lineTo(x,y);ctx.lineTo(x,y+s);ctx.lineTo(x-s,y+s*.5);ctx.closePath();ctx.fill();
+      ctx.fillStyle=col.right;ctx.beginPath();ctx.moveTo(x+s,y-s*.5);ctx.lineTo(x,y);ctx.lineTo(x,y+s);ctx.lineTo(x+s,y+s*.5);ctx.closePath();ctx.fill();
+      ctx.restore();
+    }
+    // drag / swipe
+    let down=false,sxp=0,syp=0,moved=0,lastx=0;
+    const onDown=e=>{down=true;const px=(e.touches?e.touches[0].clientX:e.clientX);sxp=lastx=px;syp=(e.touches?e.touches[0].clientY:e.clientY);moved=0};
+    const onMove=e=>{if(!down)return;const px=(e.touches?e.touches[0].clientX:e.clientX);const dx=px-lastx;lastx=px;userVel+=dx*0.00008;moved+=Math.abs(dx)};
+    const onUp=e=>{if(!down)return;down=false;const px=(e.changedTouches?e.changedTouches[0].clientX:e.clientX);const total=px-sxp;if(Math.abs(total)>70||moved>120){document.getElementById('craft').scrollIntoView({behavior:'smooth'})}};
+    canvas.addEventListener('mousedown',onDown);addEventListener('mousemove',onMove);addEventListener('mouseup',onUp);
+    canvas.addEventListener('touchstart',onDown,{passive:true});canvas.addEventListener('touchmove',onMove,{passive:true});canvas.addEventListener('touchend',onUp);
+    frame();
+  }
+  makeNet(document.getElementById('earth'),{
+    hi:'#9fd0ff',core:'#1f66d6',lo:'#0a1f52',glow:'rgba(90,150,255,.7)',wire:'#9fb6e8',dot:'#dfeaff',line:'#8b7bff',
+    cubes:{top:'#9a7bff',left:'#4536c0',right:'#5a6cff',glow:'rgba(120,120,255,.8)'}
+  });
+  makeNet(document.getElementById('fixNet'),{
+    hi:'#ffb3bb',core:'#e01e33',lo:'#4a0710',glow:'rgba(255,60,80,.7)',wire:'#f0a6ae',dot:'#ffe1e4',line:'#ff6a7a',
+    cubes:{top:'#ff8a96',left:'#b0101f',right:'#ff3b4e',glow:'rgba(255,80,90,.8)'}
+  });
 </script>
 </body>
 </html>
