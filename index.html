@@ -94,8 +94,7 @@
   .planet-sec{position:relative;overflow:hidden}
   .planet-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
   .planet-wrap{position:relative;display:grid;place-items:center;min-height:460px}
-  #earth{width:min(460px,96vw);height:auto;cursor:grab;touch-action:pan-y;animation:planetBob 9s ease-in-out infinite}
-  #earth:active{cursor:grabbing}
+  #earth{width:min(360px,80vw);height:auto;border-radius:50%;filter:drop-shadow(0 0 46px rgba(80,150,255,.45)) drop-shadow(0 0 90px rgba(255,46,67,.16));animation:planetBob 9s ease-in-out infinite}
   .swipe-hint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
   .swipe-hint .sw{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
   .pb-text h2{font-size:clamp(30px,5vw,52px)}
@@ -319,8 +318,7 @@
   <div class="container">
     <div class="planet-grid">
       <div class="planet-wrap reveal">
-        <canvas id="earth" width="460" height="460"></canvas>
-        <div class="swipe-hint">Swipe the planet <span class="sw">→</span> to explore</div>
+        <canvas id="earth" width="300" height="300"></canvas>
       </div>
       <div class="pb-text reveal right">
         <span class="eyebrow">The Mindset</span>
@@ -644,10 +642,42 @@
     canvas.addEventListener('touchstart',onDown,{passive:true});canvas.addEventListener('touchmove',onMove,{passive:true});canvas.addEventListener('touchend',onUp);
     frame();
   }
-  makeNet(document.getElementById('earth'),{
-    hi:'#9fd0ff',core:'#1f66d6',lo:'#0a1f52',glow:'rgba(90,150,255,.7)',wire:'#9fb6e8',dot:'#dfeaff',line:'#8b7bff',
-    cubes:{top:'#9a7bff',left:'#4536c0',right:'#5a6cff',glow:'rgba(120,120,255,.8)'}
-  });
+  /* ===== realistic rotating Earth (as in video) ===== */
+  (function(){
+    const TW=360,TH=180;
+    function hash(ix,iy){let n=(ix*374761393+iy*668265263)&0x7fffffff;n=(n^(n>>13))*1274126177;return((n&0x7fffffff)/0x7fffffff)}
+    function sn(x,y){const x0=Math.floor(x),y0=Math.floor(y),fx=x-x0,fy=y-y0,ax=fx*fx*(3-2*fx),ay=fy*fy*(3-2*fy);const a=hash(x0,y0),b=hash(x0+1,y0),c=hash(x0,y0+1),d=hash(x0+1,y0+1);return a+(b-a)*ax+(c-a)*ay+(a-b-c+d)*ax*ay}
+    function fbm(x,y){let v=0,a=.5,f=1;for(let o=0;o<5;o++){v+=a*sn(x*f,y*f);f*=2;a*=.5}return v}
+    const tex=new Uint8ClampedArray(TW*TH*4);
+    for(let j=0;j<TH;j++){const polar=Math.abs(j/TH-0.5)*2;
+      for(let i=0;i<TW;i++){const lon=(i/TW)*Math.PI*2,cx=Math.cos(lon),sy=Math.sin(lon);
+        let n=fbm(cx*1.8+3.1,sy*1.8+7.3)*0.62+fbm(cx*4.0+9.0,sy*4.0+2.0)*0.38;n-=Math.pow(polar,2)*0.12;
+        let r,g,b;
+        if(polar>0.86){r=238;g=242;b=248}
+        else if(n>0.54){const hh=(n-0.54)*3.2;r=52+hh*55;g=104+hh*58;b=58+hh*28;if(n>0.72){r=120;g=102;b=74}}
+        else{const dp=(0.54-n)*3;r=18;g=46+dp*22;b=92+dp*58}
+        const o=(j*TW+i)*4;tex[o]=r;tex[o+1]=g;tex[o+2]=b;tex[o+3]=255}}
+    const cvs=document.getElementById('earth');if(!cvs)return;
+    const DIA=innerWidth<760?180:300,R=DIA/2;
+    cvs.width=DIA;cvs.height=DIA;const ex=cvs.getContext('2d'),out=ex.createImageData(DIA,DIA),od=out.data;
+    let ang=0,last=0;const L=(function(){const v=[-0.55,-0.32,0.77],n=Math.hypot(v[0],v[1],v[2]);return[v[0]/n,v[1]/n,v[2]/n]})();
+    function frame(t){
+      if(t-last>33){last=t;ang+=0.01;const cs=Math.cos(ang),sn2=Math.sin(ang);
+        for(let y=0;y<DIA;y++){const ny=(y-R)/R;
+          for(let x=0;x<DIA;x++){const nx=(x-R)/R,d2=nx*nx+ny*ny,o=(y*DIA+x)*4;
+            if(d2>1){od[o+3]=0;continue}
+            const nz=Math.sqrt(1-d2),rx=nx*cs+nz*sn2,rz=-nx*sn2+nz*cs,ry=ny;
+            const lat=Math.asin(Math.max(-1,Math.min(1,ry))),lon=Math.atan2(rz,rx);
+            let tu=((lon/(2*Math.PI))+0.5)*TW|0,tv=((-lat/Math.PI)+0.5)*TH|0;
+            if(tu<0)tu=0;if(tu>=TW)tu=TW-1;if(tv<0)tv=0;if(tv>=TH)tv=TH-1;
+            const ti=(tv*TW+tu)*4;let diff=nx*L[0]+ny*L[1]+nz*L[2];if(diff<0)diff=0;
+            const lgt=0.16+diff*0.98,rim=Math.pow(d2,3);
+            od[o]=Math.min(255,tex[ti]*lgt+rim*36);od[o+1]=Math.min(255,tex[ti+1]*lgt+rim*86);od[o+2]=Math.min(255,tex[ti+2]*lgt+rim*180);od[o+3]=255}}
+        ex.putImageData(out,0,0)}
+      requestAnimationFrame(frame)
+    }
+    requestAnimationFrame(frame);
+  })();
   // accordion (Roles + FAQ)
   document.querySelectorAll('.accordion').forEach(acc=>{
     acc.querySelectorAll('.acc-item').forEach(item=>{
