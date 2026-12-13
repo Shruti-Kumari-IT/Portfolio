@@ -147,10 +147,9 @@
   .p-links .solid:hover{box-shadow:0 10px 26px -10px var(--glow);transform:translateY(-2px)}
   .p-links svg{width:15px;height:15px}
   .metric{display:inline-flex;align-items:center;gap:8px;background:rgba(255,46,67,.1);border:1px solid rgba(255,46,67,.25);color:var(--accent-2);font-weight:600;font-size:13px;padding:7px 14px;border-radius:30px;margin-bottom:20px;width:fit-content}
-  .p-shot{position:absolute;inset:0}
-  .p-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
-  .project:hover .p-shot img{transform:scale(1.06)}
-  .p-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,rgba(8,8,10,.35));pointer-events:none}
+  .p-visual .p-shot{position:relative;width:100%;aspect-ratio:16/9;align-self:center}
+  .p-shot img{width:100%;height:100%;object-fit:cover;display:block;border-radius:2px;transition:transform .7s ease}
+  .project:hover .p-shot img{transform:scale(1.04)}
 
   /* accordion */
   .accordion{margin-top:46px;display:flex;flex-direction:column;gap:14px}
