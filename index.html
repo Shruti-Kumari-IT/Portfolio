@@ -134,7 +134,28 @@
   .p-links .solid:hover{box-shadow:0 10px 26px -10px var(--glow);transform:translateY(-2px)}
   .p-links svg{width:15px;height:15px}
   .metric{display:inline-flex;align-items:center;gap:8px;background:rgba(255,46,67,.1);border:1px solid rgba(255,46,67,.25);color:var(--accent-2);font-weight:600;font-size:13px;padding:7px 14px;border-radius:30px;margin-bottom:20px;width:fit-content}
-  .browser{width:78%;max-width:340px;filter:drop-shadow(0 20px 40px rgba(0,0,0,.5));animation:floaty 6s ease-in-out infinite}
+  .p-shot{position:absolute;inset:0}
+  .p-shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s ease}
+  .project:hover .p-shot img{transform:scale(1.06)}
+  .p-shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,rgba(8,8,10,.35));pointer-events:none}
+
+  /* accordion */
+  .accordion{margin-top:46px;display:flex;flex-direction:column;gap:14px}
+  .acc-item{border:1px solid var(--border);border-radius:16px;background:var(--surface);overflow:hidden;transition:border-color .3s,background .3s}
+  .acc-item.open{border-color:rgba(255,46,67,.4);background:var(--surface-2)}
+  .acc-head{display:flex;align-items:center;gap:22px;padding:24px 28px;cursor:pointer}
+  .acc-num{font-family:'Space Grotesk';font-weight:700;font-size:26px;color:var(--muted-2);transition:.3s;min-width:34px}
+  .acc-item.open .acc-num{color:var(--accent)}
+  .acc-title{font-family:'Space Grotesk';font-weight:600;font-size:clamp(17px,2.2vw,23px);flex:1}
+  .acc-ico{width:32px;height:32px;border-radius:50%;border:1px solid var(--border);display:grid;place-items:center;transition:.35s;flex-shrink:0;position:relative}
+  .acc-ico::before,.acc-ico::after{content:"";position:absolute;background:var(--text);border-radius:2px;transition:.35s}
+  .acc-ico::before{width:12px;height:2px}.acc-ico::after{width:2px;height:12px}
+  .acc-item.open .acc-ico{background:var(--accent);border-color:var(--accent)}
+  .acc-item.open .acc-ico::after{height:0}
+  .acc-item.open .acc-ico::before{background:#fff}
+  .acc-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+  .acc-inner{padding:0 28px 26px;color:var(--muted);font-size:15.5px;max-width:720px}
+  .acc-inner .chips{margin-top:16px;margin-bottom:0}
 
   .tech-grid{display:flex;flex-wrap:wrap;gap:14px;margin-top:46px}
   .tech{display:flex;align-items:center;gap:11px;padding:14px 22px;border-radius:14px;background:var(--surface);border:1px solid var(--border);font-weight:500;font-size:15px;transition:.28s;opacity:0;transform:translateY(16px) scale(.96)}
@@ -320,10 +341,27 @@
   <div class="container">
     <span class="eyebrow reveal">What I do</span>
     <h2 class="section-title reveal">Roles I <span class="accent">play</span></h2>
-    <div class="cards-3">
-      <div class="role-card reveal js-tilt"><div class="ico">⚙️</div><h3>Software Engineering</h3><p>Building reliable programs on strong CS foundations — Java, OOP, DBMS and data structures, written to be clean and to last.</p></div>
-      <div class="role-card reveal js-tilt"><div class="ico">🌐</div><h3>Web Development</h3><p>Full-stack web apps with the MERN ecosystem, HTML and CSS — responsive, fast and user-friendly.</p></div>
-      <div class="role-card reveal js-tilt"><div class="ico">🧩</div><h3>Problem Solving</h3><p>Daily DSA practice in Java and a competitive-programming mindset — breaking hard problems into efficient solutions.</p></div>
+    <div class="accordion reveal">
+      <div class="acc-item">
+        <div class="acc-head"><span class="acc-num">01</span><span class="acc-title">Software Engineering</span><span class="acc-ico"></span></div>
+        <div class="acc-body"><div class="acc-inner">Reliable programs built on strong CS foundations — clean, efficient and made to last.
+          <div class="chips"><span class="chip">Java</span><span class="chip">OOP</span><span class="chip">DBMS</span><span class="chip">DSA</span></div></div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="acc-num">02</span><span class="acc-title">Web Development</span><span class="acc-ico"></span></div>
+        <div class="acc-body"><div class="acc-inner">Full-stack web apps across the MERN ecosystem — responsive, fast and user-friendly.
+          <div class="chips"><span class="chip">MERN</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">REST APIs</span></div></div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="acc-num">03</span><span class="acc-title">Problem Solving</span><span class="acc-ico"></span></div>
+        <div class="acc-body"><div class="acc-inner">Daily DSA practice and a competitive-programming mindset — breaking hard problems into efficient solutions.
+          <div class="chips"><span class="chip">Java</span><span class="chip">Algorithms</span><span class="chip">Data Structures</span></div></div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="acc-num">04</span><span class="acc-title">Data & Analytics</span><span class="acc-ico"></span></div>
+        <div class="acc-body"><div class="acc-inner">Turning real-world datasets into insights — from my AI & Data Analytics internship at NUS.
+          <div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Analysis</span><span class="chip">ML Basics</span></div></div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -336,7 +374,7 @@
     <div class="proj">
 
       <div class="project reveal js-tilt">
-        <div class="p-visual"><span class="p-badge">Featured · Full-Stack</span><canvas id="fixNet" width="520" height="440"></canvas></div>
+        <div class="p-visual"><span class="p-badge">Featured · Full-Stack</span><div class="p-shot"><img src="assets/shot_fix.jpg" alt="Fix-Delivery preview" loading="lazy"></div></div>
         <div class="p-body">
           <h3>Fix-Delivery</h3>
           <div class="metric">🎯 92% top-3 accuracy on 50 seeded bugs</div>
@@ -347,25 +385,7 @@
       </div>
 
       <div class="project rev reveal js-tilt">
-        <div class="p-visual"><span class="p-badge">Design · Frontend</span>
-          <svg class="browser" viewBox="0 0 300 210" xmlns="http://www.w3.org/2000/svg">
-            <rect x="4" y="4" width="292" height="202" rx="14" fill="#0e0e13" stroke="rgba(255,255,255,.1)"/>
-            <rect x="4" y="4" width="292" height="34" rx="14" fill="#15151c"/>
-            <circle cx="24" cy="21" r="4.5" fill="#ff5f57"/><circle cx="40" cy="21" r="4.5" fill="#febc2e"/><circle cx="56" cy="21" r="4.5" fill="#28c840"/>
-            <rect x="90" y="13" width="150" height="16" rx="8" fill="#23232c"/>
-            <text x="100" y="25" fill="#7a7a86" font-family="monospace" font-size="9">shruti-kumari-it</text>
-            <rect x="24" y="54" width="120" height="14" rx="4" fill="#ff2e43"/>
-            <rect x="24" y="76" width="200" height="8" rx="4" fill="#2a2a34"/>
-            <rect x="24" y="90" width="170" height="8" rx="4" fill="#2a2a34"/>
-            <rect x="24" y="112" width="78" height="54" rx="8" fill="#17171f" stroke="rgba(255,46,67,.3)"/>
-            <rect x="111" y="112" width="78" height="54" rx="8" fill="#17171f" stroke="rgba(255,255,255,.08)"/>
-            <rect x="198" y="112" width="78" height="54" rx="8" fill="#17171f" stroke="rgba(255,255,255,.08)"/>
-            <circle cx="40" cy="128" r="7" fill="#ff2e43"/><rect x="33" y="142" width="44" height="6" rx="3" fill="#33333d"/>
-            <circle cx="127" cy="128" r="7" fill="#5a6cff"/><rect x="120" y="142" width="44" height="6" rx="3" fill="#33333d"/>
-            <circle cx="214" cy="128" r="7" fill="#2ecc71"/><rect x="207" y="142" width="44" height="6" rx="3" fill="#33333d"/>
-            <rect x="24" y="180" width="60" height="14" rx="7" fill="#ff2e43"/>
-          </svg>
-        </div>
+        <div class="p-visual"><span class="p-badge">Design · Frontend</span><div class="p-shot"><img src="assets/shot_portfolio.jpg" alt="Portfolio Website preview" loading="lazy"></div></div>
         <div class="p-body">
           <h3>Portfolio Website</h3>
           <p>This very site — a responsive, dark-mode personal portfolio built from scratch with HTML, CSS and JavaScript. Features an interactive 3D planet, a starfield, scroll-reveal motion, 3D-tilt cards and a bold, modern aesthetic.</p>
@@ -433,6 +453,36 @@
         <div style="height:16px"></div>
         <div class="ach"><span class="star">★</span><p>Participated in <b>IEM HackOasis 2.0 Hackathon</b>, focused on innovation and problem-solving in emerging technologies.</p></div>
         <div class="ach"><span class="star">★</span><p>Recognized by the <b>Wadhwani Foundation Global Jury</b> for the entrepreneurial venture <b>Data Trends</b>.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq" style="padding-top:0">
+  <div class="container">
+    <span class="eyebrow reveal">FAQ</span>
+    <h2 class="section-title reveal">Frequently asked <span class="accent">questions</span></h2>
+    <div class="accordion reveal" data-openfirst="0">
+      <div class="acc-item">
+        <div class="acc-head"><span class="acc-num">01</span><span class="acc-title">What kind of projects do you work on?</span><span class="acc-ico"></span></div>
+        <div class="acc-body"><div class="acc-inner">Full-stack web apps, developer tools and problem-solving projects — anything that turns a real-world problem into working, reliable software.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="acc-num">02</span><span class="acc-title">What technologies do you work with?</span><span class="acc-ico"></span></div>
+        <div class="acc-body"><div class="acc-inner">Java and DSA at the core, plus Python, SQL and full-stack web (HTML, CSS, MERN). I pick the tools that fit the problem and keep things maintainable.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="acc-num">03</span><span class="acc-title">Are you open to internships or full-time roles?</span><span class="acc-ico"></span></div>
+        <div class="acc-body"><div class="acc-inner">Yes — I'm actively looking for software engineering internships now and new-grad roles for 2027. Feel free to reach out.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="acc-num">04</span><span class="acc-title">How can I reach you?</span><span class="acc-ico"></span></div>
+        <div class="acc-body"><div class="acc-inner">Email me at shrutipanjiyar8@gmail.com or connect on LinkedIn — I reply quickly.</div></div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><span class="acc-num">05</span><span class="acc-title">Where can I see your work?</span><span class="acc-ico"></span></div>
+        <div class="acc-body"><div class="acc-inner">My GitHub holds my code, and the Work section above showcases my featured projects. Links are in the footer.</div></div>
       </div>
     </div>
   </div>
@@ -598,9 +648,18 @@
     hi:'#9fd0ff',core:'#1f66d6',lo:'#0a1f52',glow:'rgba(90,150,255,.7)',wire:'#9fb6e8',dot:'#dfeaff',line:'#8b7bff',
     cubes:{top:'#9a7bff',left:'#4536c0',right:'#5a6cff',glow:'rgba(120,120,255,.8)'}
   });
-  makeNet(document.getElementById('fixNet'),{
-    hi:'#ffb3bb',core:'#e01e33',lo:'#4a0710',glow:'rgba(255,60,80,.7)',wire:'#f0a6ae',dot:'#ffe1e4',line:'#ff6a7a',
-    cubes:{top:'#ff8a96',left:'#b0101f',right:'#ff3b4e',glow:'rgba(255,80,90,.8)'}
+  // accordion (Roles + FAQ)
+  document.querySelectorAll('.accordion').forEach(acc=>{
+    acc.querySelectorAll('.acc-item').forEach(item=>{
+      const head=item.querySelector('.acc-head'),body=item.querySelector('.acc-body');
+      head.addEventListener('click',()=>{
+        const isOpen=item.classList.contains('open');
+        acc.querySelectorAll('.acc-item').forEach(o=>{o.classList.remove('open');o.querySelector('.acc-body').style.maxHeight=null});
+        if(!isOpen){item.classList.add('open');body.style.maxHeight=body.scrollHeight+'px'}
+      });
+    });
+    const first=acc.querySelector('.acc-item');
+    if(first&&acc.dataset.openfirst!=='0'){first.classList.add('open');const b=first.querySelector('.acc-body');b.style.maxHeight=b.scrollHeight+'px'}
   });
 </script>
 </body>
