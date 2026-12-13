@@ -98,6 +98,15 @@
   .planet-sec{position:relative;overflow:hidden}
   .planet-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
   .planet-wrap{position:relative;display:grid;place-items:center;min-height:460px}
+  .shooting{position:absolute;inset:-12%;pointer-events:none;overflow:hidden;z-index:4}
+  .shooting i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.95),0 0 16px 5px rgba(120,180,255,.55);opacity:0;animation:shoot linear infinite}
+  .shooting i::before{content:"";position:absolute;top:50%;right:3px;width:78px;height:1.6px;transform:translateY(-50%);background:linear-gradient(270deg,rgba(255,255,255,.9),rgba(120,180,255,.3) 40%,transparent);border-radius:2px}
+  .shooting i:nth-child(1){top:10%;left:-10%;animation-duration:3.8s;animation-delay:0s}
+  .shooting i:nth-child(2){top:28%;left:-14%;animation-duration:4.6s;animation-delay:1.3s}
+  .shooting i:nth-child(3){top:46%;left:-8%;animation-duration:3.3s;animation-delay:2.6s}
+  .shooting i:nth-child(4){top:62%;left:-12%;animation-duration:5.2s;animation-delay:.7s}
+  .shooting i:nth-child(5){top:22%;left:-6%;animation-duration:4.1s;animation-delay:3.2s}
+  .shooting i:nth-child(6){top:76%;left:-9%;animation-duration:4.9s;animation-delay:2s}
   #earth{width:min(380px,82vw);aspect-ratio:1;margin:0 auto;filter:drop-shadow(0 0 42px rgba(70,140,255,.4));animation:planetBob 9s ease-in-out infinite}
   #earth canvas{width:100%!important;height:100%!important;display:block}
   .swipe-hint{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
@@ -210,7 +219,7 @@
 
   .marquee{overflow:hidden;white-space:nowrap;padding:54px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-top:40px}
   .marquee .track{display:inline-flex;gap:40px;animation:marq 22s linear infinite}
-  .marquee span{font-family:'Space Grotesk';font-weight:700;font-size:clamp(40px,8vw,88px);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.2px rgba(255,255,255,.22)}
+  .marquee span{font-family:'Space Grotesk';font-weight:700;font-size:clamp(40px,8vw,88px);letter-spacing:-.03em;color:transparent;-webkit-text-stroke:1.3px rgba(255,255,255,.85)}
   .marquee span.fill{color:var(--accent);-webkit-text-stroke:0}
 
   .contact{text-align:center;position:relative;z-index:2}
@@ -245,6 +254,7 @@
   @keyframes planetBob{0%,100%{transform:translateY(-6px)}50%{transform:translateY(6px)}}
   @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
   @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+  @keyframes shoot{0%{transform:translate(0,0) rotate(17deg);opacity:0}6%{opacity:1}55%{opacity:1}100%{transform:translate(560px,172px) rotate(17deg);opacity:0}}
   @keyframes pulseMark{0%,100%{box-shadow:0 6px 20px -6px var(--glow)}50%{box-shadow:0 6px 30px -2px var(--glow)}}
   @keyframes pulseDot{0%,100%{box-shadow:0 0 0 0 rgba(46,204,113,.5)}70%{box-shadow:0 0 0 8px rgba(46,204,113,0)}}
   @keyframes pulseBtn{0%,100%{box-shadow:0 10px 30px -10px var(--glow)}50%{box-shadow:0 14px 48px -6px var(--glow)}}
@@ -336,6 +346,7 @@
     <div class="planet-grid">
       <div class="planet-wrap reveal">
         <div id="earth"></div>
+        <div class="shooting"><i></i><i></i><i></i><i></i><i></i><i></i></div>
       </div>
       <div class="pb-text reveal right">
         <span class="eyebrow">The Mindset</span>
